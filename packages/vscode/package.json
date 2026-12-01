@@ -1,0 +1,67 @@
+{
+  "name": "changescope-vscode",
+  "displayName": "ChangeScope",
+  "description": "Explains what a code change could break and which tests to run.",
+  "version": "0.0.1",
+  "private": true,
+  "publisher": "changescope-dev",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Testing",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "changescope.analyze",
+        "title": "Analyze Changes",
+        "category": "ChangeScope",
+        "icon": "$(play)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "changescope",
+          "title": "ChangeScope",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "changescope": [
+        {
+          "type": "webview",
+          "id": "changescope.panel",
+          "name": "Change Risk"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "changescope.analyze",
+          "when": "view == changescope.panel",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:host": "node esbuild.mjs && node dist/test/runTest.js"
+  },
+  "devDependencies": {
+    "@changescope/core": "workspace:*",
+    "@types/node": "^22.0.0",
+    "@types/vscode": "~1.90.0",
+    "@vscode/test-electron": "^2.5.2",
+    "esbuild": "^0.25.0"
+  }
+}
