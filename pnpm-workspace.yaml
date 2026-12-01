@@ -1,0 +1,6 @@
+packages:
+  - "packages/*"
+
+# pnpm 10 blocks install scripts by default; esbuild needs its script to fetch its native binary.
+onlyBuiltDependencies:
+  - esbuild
